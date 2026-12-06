@@ -12,6 +12,10 @@
 <meta property="og:description" content="The index fund for the private market.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://openseries.capital/">
+<meta property="og:image" content="https://openseries.capital/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,7 +61,8 @@ p{margin:0}
 .header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;padding-block:14px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;letter-spacing:-0.01em;white-space:nowrap}
-.mark{display:block;flex:none;width:14px;height:14px;background:var(--accent)}
+.mark{display:block;flex:none;width:22px;height:22px}
+.brand .cap{font-weight:400;color:var(--muted)}
 .nav-links{display:flex;align-items:center;gap:28px;font-size:14px;color:var(--muted);margin-left:auto;min-width:0}
 .nav-links a{padding:6px 0;white-space:nowrap}
 .nav-links a:hover{color:var(--ink)}
@@ -82,7 +87,7 @@ p{margin:0}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:0 30px 60px -30px rgba(14,17,22,.25),0 2px 6px rgba(14,17,22,.04);overflow:hidden;min-width:0}
 .card-head{display:flex;gap:14px;align-items:flex-start;padding:22px 24px;border-bottom:1px solid var(--line-2)}
-.card-head .mark{width:12px;height:12px;margin-top:6px}
+.card-head .mark{width:18px;height:18px;margin-top:2px}
 .card-head b{display:block;font-weight:600;line-height:1.3;text-wrap:balance}
 .card-head small{display:block;margin-top:4px;font-size:13px;color:var(--muted)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line-2)}
@@ -304,7 +309,7 @@ p{margin:0}
 <header class="header">
 <div class="wrap">
 <nav class="nav" aria-label="Primary">
-<a href="#top" class="brand"><i class="mark" aria-hidden="true"></i>OpenSeries Capital</a>
+<a href="#top" class="brand"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M27.02 31A37 37 0 0 1 72.98 31" fill="none" stroke="#A9B6F6" stroke-width="8"/><rect y="32" width="100" height="6" fill="#0E1116"/><path d="M18.98 38H81.02A38 38 0 1 1 18.98 38Z" fill="#2F4BEA"/></svg><span>OpenSeries <span class="cap">Capital</span></span></a>
 <div class="nav-links">
 <a href="#product">The fund</a>
 <a href="#index">The index</a>
@@ -331,7 +336,7 @@ p{margin:0}
 </div>
 
 <div class="card" aria-label="Fund summary">
-<div class="card-head"><i class="mark" aria-hidden="true"></i><div><b>OpenSeries Morningstar PitchBook Unicorn 20 Index Fund</b><small>US interval fund · designed to track the <a class="link" href="#index">Morningstar PitchBook Unicorn 20 Index</a></small></div></div>
+<div class="card-head"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M27.02 31A37 37 0 0 1 72.98 31" fill="none" stroke="#A9B6F6" stroke-width="8"/><rect y="32" width="100" height="6" fill="#0E1116"/><path d="M18.98 38H81.02A38 38 0 1 1 18.98 38Z" fill="#2F4BEA"/></svg><div><b>OpenSeries Morningstar PitchBook Unicorn 20 Index Fund</b><small>US interval fund · designed to track the <a class="link" href="#index">Morningstar PitchBook Unicorn 20 Index</a></small></div></div>
 <div class="stats">
 <div><div class="k">Management fee</div><div class="v">1.25%</div></div>
 <div><div class="k">Companies</div><div class="v">20</div></div>
@@ -519,7 +524,7 @@ p{margin:0}
 <footer class="footer">
 <div class="wrap">
 <div class="footer-top">
-<a href="#top" class="brand"><i class="mark" aria-hidden="true"></i>OpenSeries Capital</a>
+<a href="#top" class="brand"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M27.02 31A37 37 0 0 1 72.98 31" fill="none" stroke="#A9B6F6" stroke-width="8"/><rect y="32" width="100" height="6" fill="#0E1116"/><path d="M18.98 38H81.02A38 38 0 1 1 18.98 38Z" fill="#2F4BEA"/></svg><span>OpenSeries <span class="cap">Capital</span></span></a>
 <div class="docs">
 <a href="/downloads/openseries-unicorn-20-factsheet-draft.pdf" target="_blank" rel="noopener">Fund factsheet (draft, PDF)</a>
 <a href="#index">The index</a>
