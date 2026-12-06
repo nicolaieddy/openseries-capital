@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OpenSeries Capital</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="OpenSeries Capital is building the index fund for the private market: a US interval fund designed to track the Morningstar PitchBook Global Unicorn Index, with quarterly liquidity and a 1.25% management fee. Launching 2027.">
+<meta name="description" content="OpenSeries Capital is building the index fund for the private market: a US interval fund designed to track the Morningstar PitchBook Unicorn 20 Index, with quarterly liquidity and a 1.25% management fee. Launching 2027.">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-title" content="OpenSeries">
 <meta property="og:title" content="OpenSeries Capital">
@@ -27,7 +27,7 @@
   --radius:14px; --radius-lg:18px;
   color-scheme:light;
 }
-/* Dark mode is off for launch (Nicolai, 2026-10-18). Dark tokens are kept in git history (commit d691346) to restore later. */
+/* Dark mode is off for launch (2026-10-18). Dark tokens are kept in git history (commit d691346) to restore later. */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
@@ -131,11 +131,33 @@ p{margin:0}
 .aud .lead p{color:var(--dark-body)}
 
 /* Index rules */
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 48px;margin-top:40px;border-top:1px solid var(--line)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:0 48px;margin-top:40px;border-top:1px solid var(--line)}
 .rules > div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
 .rules dt{font-weight:600;font-size:15px}
 .rules dd{margin:0;color:var(--muted);font-size:15px}
-.index-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.index-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:28px}
+.idtag{font-size:14px;color:var(--muted)}
+.idtag b{font-family:var(--mono);font-weight:500;color:var(--ink)}
+.card-doc{display:flex;justify-content:space-between;gap:12px;padding:14px 22px;border-top:1px solid var(--line-2);font-size:14px;font-weight:500;color:var(--accent)}
+.card-doc:hover{background:var(--accent-soft)}
+
+/* Holdings */
+.holdings table{min-width:0}
+.holdings tbody th{color:var(--ink)}
+.holdings .num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.holdings tbody td.num{color:var(--ink)}
+.holdings tbody td.na{font-family:var(--font);color:var(--muted);font-size:13px}
+.holdings tr.group th{padding-block:12px;font-size:13px;font-weight:500;color:var(--muted);background:var(--surface-2)}
+.holdings .meta{display:none}
+
+/* Performance */
+.perf-h{margin-top:40px;font-size:15px;font-weight:600;letter-spacing:-0.01em}
+.perf{display:flex;flex-wrap:wrap;gap:1px;margin-top:14px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.perf > div{flex:1 1 100px;display:flex;flex-direction:column;gap:4px;padding:14px 16px;background:var(--surface);min-width:0}
+.perf .v{margin-top:0;font-size:18px}
+.perf > div.bt{background:var(--surface-2)}
+.perf > div.bt .v{color:var(--muted)}
+.perf.trail > div{flex-basis:180px}
 
 /* Compare */
 .table-wrap{margin-top:36px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);overflow-x:auto}
@@ -199,6 +221,13 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
   .cta-band{padding:32px 22px}
   th,td{padding:14px 18px}
   .rules > div{grid-template-columns:100px minmax(0,1fr)}
+  .holdings th,.holdings td{padding:12px 12px}
+  .holdings th:first-child,.holdings td:first-child{padding-left:16px}
+  .holdings th:last-child,.holdings td:last-child{padding-right:16px}
+  .holdings table{font-size:14px}
+  .holdings .col-i,.holdings .col-c{display:none}
+  .holdings .meta{display:block;margin-top:2px;font-size:13px;font-weight:400;color:var(--muted)}
+  .perf.trail > div{flex-basis:40%}
 }
 @media (max-width:480px){
   .stats{grid-template-columns:1fr}
@@ -222,6 +251,8 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
 <a href="#product">The fund</a>
 <a href="#how">How it works</a>
 <a href="#index">The index</a>
+<a href="#holdings">Holdings</a>
+<a href="#performance">Performance</a>
 <a href="#faq">FAQ</a>
 </div>
 <a href="#contact" class="btn btn-dark nav-cta">Get in touch</a>
@@ -235,7 +266,7 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
 <div>
 <div class="pill"><i></i>Launching 2027 · US interval fund</div>
 <h1 id="h1">The index fund for the private market.</h1>
-<p class="lede">One allocation to the world's largest venture-backed companies, designed to track the Morningstar PitchBook Global Unicorn Index. Quarterly liquidity and a 1.25% management fee.</p>
+<p class="lede">One allocation to 20 of the largest venture-backed companies in developed markets, designed to track the Morningstar PitchBook Unicorn 20 Index. Quarterly liquidity and a 1.25% management fee.</p>
 <p class="assure"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1.8l5.6 2.2v4.3c0 3.6-2.4 6.4-5.6 7.9-3.2-1.5-5.6-4.3-5.6-7.9V4z"/><path d="M6.4 9.1l1.8 1.8 3.4-3.6"/></svg><span>Every share is bought from existing holders or vetted vehicles and verified before settlement.</span></p>
 <div class="actions">
 <a href="#contact" class="btn btn-primary">Get the fund overview</a>
@@ -245,19 +276,20 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
 
 <div class="card" aria-label="Fund summary">
 <div class="card-head">
-<b>OpenSeries Morningstar PitchBook Global Unicorn Index Fund</b>
-<small>US interval fund · designed to track the <a class="link" href="https://indexes.morningstar.com/indexes/details/morningstar-pitchbook-global-unicorn-FS0000HS64?currency=USD&amp;variant=TR&amp;tab=overview" target="_blank" rel="noopener">Morningstar PitchBook Global Unicorn Index</a></small>
+<b>OpenSeries Morningstar PitchBook Unicorn 20 Index Fund</b>
+<small>US interval fund · designed to track the <a class="link" href="#index">Morningstar PitchBook Unicorn 20 Index</a></small>
 </div>
 <div class="stats">
 <div><div class="k">Management fee</div><div class="v">1.25%</div></div>
-<div><div class="k">Index companies</div><div class="v">1,300+</div></div>
+<div><div class="k">Index companies</div><div class="v">20</div></div>
 <div><div class="k">Liquidity</div><div class="v">Quarterly</div></div>
 </div>
 <div class="names">
-<div class="k">Among the largest private companies today</div>
-<div class="chips"><span>SpaceX</span><span>OpenAI</span><span>Anthropic</span><span>Databricks</span><span>Stripe</span></div>
-<div class="k">Index weights follow each company's latest valuation, capped at 10%.</div>
+<div class="k">Largest index weights, 31 October 2026</div>
+<div class="chips"><span>Revolut</span><span>SpaceX</span><span>Cognition</span><span>Neuralink</span><span>Stripe</span></div>
+<div class="k">Equal weight, 5% per company at each reset. Reconstituted quarterly. <a class="link" href="#holdings">All 20 holdings</a></div>
 </div>
+<a class="card-doc" href="/downloads/openseries-unicorn-20-factsheet-draft.pdf" target="_blank" rel="noopener"><span>Fund factsheet (draft, PDF)</span><span aria-hidden="true">↓</span></a>
 <div class="card-foot"><span>Status</span><span>In development · launch targeted for 2027</span></div>
 </div>
 </section>
@@ -280,11 +312,11 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
 <h2 id="product-h">Everything an allocation needs. Nothing it doesn't.</h2>
 <p class="sub">An index fund opens the late-stage rounds that used to be reserved for insiders, at a fraction of what active managers charge.</p>
 <div class="grid">
-<div class="tile"><div class="icon"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5l3.5 3.5L15 4.5"/></svg></div><h3>Index-tracked</h3><p>Designed to track the Morningstar PitchBook Global Unicorn Index through a focused sample of its largest companies. Rules, not stock picks.</p></div>
+<div class="tile"><div class="icon"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5l3.5 3.5L15 4.5"/></svg></div><h3>Index-tracked</h3><p>Designed to track the Morningstar PitchBook Unicorn 20 Index: the 20 largest developed-market unicorns that trade on secondary markets. Rules, not stock picks.</p></div>
 <div class="tile"><div class="icon"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5l3.5 3.5L15 4.5"/></svg></div><h3>Clean sourcing</h3><p>You know the shares are there. Each one is bought from existing holders or vetted vehicles, with delivery verified before settlement. No layered SPVs.</p></div>
 <div class="tile"><div class="icon"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5l3.5 3.5L15 4.5"/></svg></div><h3>Low fee</h3><p>A 1.25% management fee and no performance fee, against 1.9% to 2.9% for active private-company funds.</p></div>
 <div class="tile"><div class="icon"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5l3.5 3.5L15 4.5"/></svg></div><h3>Quarterly liquidity</h3><p>The fund offers to buy back between 5% and 25% of its shares each quarter at net asset value.</p></div>
-<div class="tile"><div class="icon"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5l3.5 3.5L15 4.5"/></svg></div><h3>Diversified, capped</h3><p>Weighted by valuation with no company above 10%, so one name cannot dominate the portfolio.</p></div>
+<div class="tile"><div class="icon"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5l3.5 3.5L15 4.5"/></svg></div><h3>Equal weight</h3><p>Each company starts at 5%. At a quarterly rebalance, any company below 2.5% or above 7.5% is reset to 5%, so one name cannot dominate.</p></div>
 <div class="tile"><div class="icon"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5l3.5 3.5L15 4.5"/></svg></div><h3>Platform-ready</h3><p>Built for the wealth platforms and custodians advisors already use. Tokenized share classes are on the roadmap, where regulation allows.</p></div>
 </div>
 </section>
@@ -311,20 +343,93 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
 
 <section id="index" class="wrap section" aria-labelledby="index-h">
 <div class="eyebrow">The index</div>
-<h2 id="index-h">A published benchmark, with rules anyone can read.</h2>
-<p class="sub">The Morningstar PitchBook Global Unicorn Index covers privately held, venture-backed companies worldwide, using PitchBook's data and Morningstar's daily valuation method.</p>
+<h2 id="index-h">A published index, with rules anyone can read.</h2>
+<p class="sub">The Morningstar PitchBook Unicorn 20 Index holds the 20 largest developed-market unicorns that trade on secondary markets. It is equally weighted and priced daily from secondary-market data.</p>
 <dl class="rules">
-<div><dt>Universe</dt><dd>Every privately held, venture-backed company with a latest valuation of $1 billion or more.</dd></div>
-<div><dt>Weighting</dt><dd>By latest post-money valuation, capped at 10% per company.</dd></div>
-<div><dt>Pricing</dt><dd>Daily values from a model that combines recent deals with private and public comparables.</dd></div>
-<div><dt>Maintenance</dt><dd>Membership reset each June and December; weights rebalanced quarterly.</dd></div>
-<div><dt>IPOs</dt><dd>Newly listed companies stay in the index for 180 days, then leave.</dd></div>
-<div><dt>History</dt><dd>Live since October 2022, with values back to December 2014.</dd></div>
+<div><dt>Universe</dt><dd>The Morningstar PitchBook Global Unicorn Index: privately held, late-stage venture-backed companies valued at $1 billion or more, with a venture round in the past 10 years.</dd></div>
+<div><dt>Eligibility</dt><dd>Assigned to a developed-markets country and traded on secondary markets, with a minimum liquidity score.</dd></div>
+<div><dt>Selection</dt><dd>The 20 largest eligible companies by latest valuation. A buffer favours current members to limit turnover.</dd></div>
+<div><dt>Weighting</dt><dd>Equal weight, 5% per company. At a rebalance, a company below 2.5% or above 7.5% is reset to 5%.</dd></div>
+<div><dt>Pricing</dt><dd>Daily. Secondary-market trades, bids and asks from Caplight and Zanbato, combined and smoothed with a Kalman filter.</dd></div>
+<div><dt>Maintenance</dt><dd>Reconstituted and rebalanced quarterly, in March, June, September and December. Next change effective 21 December 2026.</dd></div>
+<div><dt>IPOs</dt><dd>A company that lists stays in the index until its lock-up ends, or for 180 days if none is set.</dd></div>
+<div><dt>History</dt><dd>Live since 25 September 2025, with back-tested values to December 2014.</dd></div>
 </dl>
 <div class="index-links">
-<a class="btn btn-ghost" href="https://indexes.morningstar.com/indexes/details/morningstar-pitchbook-global-unicorn-FS0000HS64?currency=USD&amp;variant=TR&amp;tab=overview" target="_blank" rel="noopener">Index page</a>
-<a class="btn btn-ghost" href="https://indexes.morningstar.com/docs/overview/morningstar-pitchbook-global-unicorn-FS0000HS64" target="_blank" rel="noopener">Factsheet</a>
-<a class="btn btn-ghost" href="https://indexes.morningstar.com/docs/rulebook/morningstar-pitchbook-global-unicorn-FS0000HS64" target="_blank" rel="noopener">Methodology</a>
+<a class="btn btn-ghost" href="/downloads/openseries-unicorn-20-factsheet-draft.pdf" target="_blank" rel="noopener">Fund factsheet (draft, PDF)</a>
+<span class="idtag">Morningstar index ID <b>F00001SCV3</b></span>
+</div>
+</section>
+
+<section id="holdings" class="wrap section" aria-labelledby="holdings-h">
+<div class="eyebrow">Holdings</div>
+<h2 id="holdings-h">The 20 companies in the index.</h2>
+<p class="sub">Ten largest by weight first. Together they make up 61.49% of the index. Weights drift daily between rebalances.</p>
+<div class="table-wrap holdings">
+<table>
+<thead><tr><th scope="col">Company</th><th scope="col" class="col-i">Industry</th><th scope="col" class="col-c">Country</th><th scope="col" class="num">Weight</th></tr></thead>
+<tbody>
+<tr><th scope="row">Revolut<span class="meta">Fintech · United Kingdom</span></th><td class="col-i">Fintech</td><td class="col-c">United Kingdom</td><td class="num">7.48%</td></tr>
+<tr><th scope="row">SpaceX<span class="meta">Space technology · United States</span></th><td class="col-i">Space technology</td><td class="col-c">United States</td><td class="num">6.52%</td></tr>
+<tr><th scope="row">Cognition<span class="meta">Artificial intelligence · United States</span></th><td class="col-i">Artificial intelligence</td><td class="col-c">United States</td><td class="num">6.41%</td></tr>
+<tr><th scope="row">Neuralink<span class="meta">Health tech · United States</span></th><td class="col-i">Health tech</td><td class="col-c">United States</td><td class="num">6.40%</td></tr>
+<tr><th scope="row">Stripe<span class="meta">Fintech · United States</span></th><td class="col-i">Fintech</td><td class="col-c">United States</td><td class="num">6.20%</td></tr>
+<tr><th scope="row">Ramp<span class="meta">Fintech · United States</span></th><td class="col-i">Fintech</td><td class="col-c">United States</td><td class="num">6.11%</td></tr>
+<tr><th scope="row">Anduril<span class="meta">Aerospace and defense · United States</span></th><td class="col-i">Aerospace and defense</td><td class="col-c">United States</td><td class="num">6.03%</td></tr>
+<tr><th scope="row">Applied Intuition<span class="meta">Mobility tech · United States</span></th><td class="col-i">Mobility tech</td><td class="col-c">United States</td><td class="num">5.56%</td></tr>
+<tr><th scope="row">Kraken<span class="meta">Fintech · United States</span></th><td class="col-i">Fintech</td><td class="col-c">United States</td><td class="num">5.54%</td></tr>
+<tr><th scope="row">Anthropic<span class="meta">Artificial intelligence · United States</span></th><td class="col-i">Artificial intelligence</td><td class="col-c">United States</td><td class="num">5.24%</td></tr>
+<tr class="group"><th scope="rowgroup" colspan="4">Other constituents, A to Z. Weights not published.</th></tr>
+<tr><th scope="row">Canva<span class="meta">SaaS · Australia</span></th><td class="col-i">SaaS</td><td class="col-c">Australia</td><td class="num na">Not published</td></tr>
+<tr><th scope="row">Cerebras<span class="meta">Manufacturing · United States</span></th><td class="col-i">Manufacturing</td><td class="col-c">United States</td><td class="num na">Not published</td></tr>
+<tr><th scope="row">Databricks<span class="meta">Data analytics · United States</span></th><td class="col-i">Data analytics</td><td class="col-c">United States</td><td class="num na">Not published</td></tr>
+<tr><th scope="row">Deel<span class="meta">Enterprise fintech · United States</span></th><td class="col-i">Enterprise fintech</td><td class="col-c">United States</td><td class="num na">Not published</td></tr>
+<tr><th scope="row">Epic Games<span class="meta">Gaming · United States</span></th><td class="col-i">Gaming</td><td class="col-c">United States</td><td class="num na">Not published</td></tr>
+<tr><th scope="row">Figure<span class="meta">Artificial intelligence · United States</span></th><td class="col-i">Artificial intelligence</td><td class="col-c">United States</td><td class="num na">Not published</td></tr>
+<tr><th scope="row">OpenAI<span class="meta">Artificial intelligence · United States</span></th><td class="col-i">Artificial intelligence</td><td class="col-c">United States</td><td class="num na">Not published</td></tr>
+<tr><th scope="row">Perplexity<span class="meta">Artificial intelligence · United States</span></th><td class="col-i">Artificial intelligence</td><td class="col-c">United States</td><td class="num na">Not published</td></tr>
+<tr><th scope="row">Ripple<span class="meta">Enterprise SaaS · United States</span></th><td class="col-i">Enterprise SaaS</td><td class="col-c">United States</td><td class="num na">Not published</td></tr>
+<tr><th scope="row">Rippling<span class="meta">Enterprise SaaS · United States</span></th><td class="col-i">Enterprise SaaS</td><td class="col-c">United States</td><td class="num na">Not published</td></tr>
+</tbody>
+</table>
+</div>
+<p class="src">Index constituents as at 31 October 2026. Source: Morningstar.</p>
+</section>
+
+<section id="performance" class="wrap section" aria-labelledby="perf-h">
+<div class="eyebrow">Index performance</div>
+<h2 id="perf-h">How the index has performed.</h2>
+<p class="sub">Returns of the Morningstar PitchBook Unicorn 20 Index, total return in US dollars, to 31 October 2026. These are index returns, not fund returns.</p>
+<h3 class="perf-h">Calendar years</h3>
+<div class="perf">
+<div class="bt"><span class="k">2016</span><span class="v">2.41%</span></div>
+<div class="bt"><span class="k">2017</span><span class="v">8.47%</span></div>
+<div class="bt"><span class="k">2018</span><span class="v">23.47%</span></div>
+<div class="bt"><span class="k">2019</span><span class="v">15.95%</span></div>
+<div class="bt"><span class="k">2020</span><span class="v">32.21%</span></div>
+<div class="bt"><span class="k">2021</span><span class="v">94.13%</span></div>
+<div class="bt"><span class="k">2022</span><span class="v">−48.96%</span></div>
+<div class="bt"><span class="k">2023</span><span class="v">−13.47%</span></div>
+<div class="bt"><span class="k">2024</span><span class="v">59.67%</span></div>
+<div><span class="k">2025</span><span class="v">107.25%</span></div>
+<div><span class="k">2026 YTD</span><span class="v">45.67%</span></div>
+</div>
+<h3 class="perf-h">Trailing</h3>
+<div class="perf trail">
+<div><span class="k">1 year</span><span class="v">69.86%</span></div>
+<div><span class="k">3 years, annualised</span><span class="v">77.18%</span></div>
+<div><span class="k">5 years, annualised</span><span class="v">17.85%</span></div>
+<div><span class="k">10 years, annualised</span><span class="v">24.37%</span></div>
+</div>
+<p class="src">Index launched 25 September 2025. Returns before that date are back-tested. Past performance, actual or back-tested, is not a reliable indicator of future results. The fund has not launched. Index returns do not reflect fund fees or expenses. Years in grey are fully back-tested. Source: Morningstar.</p>
+</section>
+
+<section id="factsheet" class="wrap section" aria-labelledby="factsheet-h">
+<div class="eyebrow">Factsheet</div>
+<h2 id="factsheet-h">Fund factsheet.</h2>
+<p class="sub">A short summary of the fund and the index it is designed to track. It is a draft for discussion. The fund has not launched and is not available for investment.</p>
+<div class="index-links">
+<a class="btn btn-primary" href="/downloads/openseries-unicorn-20-factsheet-draft.pdf" target="_blank" rel="noopener">Fund factsheet (draft, PDF)</a>
 </div>
 </section>
 
@@ -337,7 +442,8 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
 <tbody>
 <tr><th scope="row">Management fee</th><td class="us">1.25%</td><td>1.9% to 2.9%</td><td>Spreads and deal fees</td></tr>
 <tr><th scope="row">Selection</th><td class="us">Rules-based index</td><td>Manager discretion</td><td>One deal at a time</td></tr>
-<tr><th scope="row">Diversification</th><td class="us">Broad index, 10% cap</td><td>Manager-selected</td><td>Single company</td></tr>
+<tr><th scope="row">Diversification</th><td class="us">20 companies, equal weight</td><td>Manager-selected</td><td>Single company</td></tr>
+<tr><th scope="row">Pricing</th><td class="us">Index priced daily from secondary-market data</td><td>Manager valuation</td><td>Negotiated per trade</td></tr>
 <tr><th scope="row">Liquidity</th><td class="us">Quarterly at NAV</td><td>Quarterly, varies</td><td>Until exit</td></tr>
 </tbody>
 </table>
@@ -350,9 +456,12 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
 <h2 id="faq-h">Questions we hear most.</h2>
 <div class="faq">
 <details><summary>Can I invest today?</summary><p>Not yet. The fund is in development and has not been registered with the SEC. Launch is targeted for 2027. Leave your details below and we will send the overview and keep you posted.</p></details>
-<details><summary>How can a fund value private companies every day?</summary><p>The fund strikes its net asset value under a written valuation policy, checked against the index's daily marks and observed trades. The index itself uses Morningstar's published daily valuation method.</p></details>
+<details><summary>How can a fund value private companies every day?</summary><p>The index is priced daily from secondary-market trades, bids and asks from Caplight and Zanbato, combined and smoothed with a Kalman filter. The fund will strike its net asset value under a written valuation policy, checked against the index's daily prices and observed trades.</p></details>
 <details><summary>How do I get my money out?</summary><p>Each quarter the fund offers to buy back between 5% and 25% of its shares at net asset value. If more investors ask to sell than the offer covers, requests are filled pro rata, so you may not be able to sell everything at once.</p></details>
-<details><summary>Does the fund hold every company in the index?</summary><p>No. It holds a focused sample of the largest names, chosen to track the index while keeping trading costs down.</p></details>
+<details><summary>Why 20 companies, and why developed markets only?</summary><p>The index takes the 20 largest eligible companies by latest valuation. To be eligible, a company must be assigned to a developed-markets country and trade on secondary markets, with a minimum liquidity score. Each company then gets an equal weight.</p></details>
+<details><summary>How often do the holdings change?</summary><p>Every quarter, in March, June, September and December. A buffer favours current members, so the list does not turn over for small moves in valuation. The next change is effective 21 December 2026.</p></details>
+<details><summary>Does the fund hold every company in the index?</summary><p>The fund is designed to hold the index's 20 companies in line with index weights. The prospectus will set out how it handles a company it cannot buy.</p></details>
+<details><summary>What happens when a company goes public?</summary><p>It stays in the index until its lock-up ends, or for 180 days if none is set. A company that is bought or merged leaves the index, and its weight is shared across the others.</p></details>
 <details><summary>How do you avoid fake or layered SPV exposure?</summary><p>Shares are bought directly from existing holders or from tightly vetted vehicles, and delivery is verified before settlement.</p></details>
 <details><summary>What will it cost?</summary><p>A 1.25% management fee, with no performance fee. Platforms may add their own charges, and the fund's operating expenses will be set out in the prospectus.</p></details>
 </div>
@@ -399,12 +508,14 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
 <div class="wrap">
 <a href="#top" class="brand"><i class="mark" aria-hidden="true"></i>OpenSeries Capital</a>
 <div class="docs">
-<a href="https://indexes.morningstar.com/docs/overview/morningstar-pitchbook-global-unicorn-FS0000HS64" target="_blank" rel="noopener">Index factsheet</a>
-<a href="https://indexes.morningstar.com/docs/rulebook/morningstar-pitchbook-global-unicorn-FS0000HS64" target="_blank" rel="noopener">Index methodology</a>
+<a href="/downloads/openseries-unicorn-20-factsheet-draft.pdf" target="_blank" rel="noopener">Fund factsheet (draft, PDF)</a>
+<a href="#index">Index rules</a>
+<a href="#holdings">Holdings</a>
 <a href="#contact">Contact</a>
 </div>
 <p class="legal">OpenSeries Capital is in formation. The fund described on this site is in development, has not been registered with the US Securities and Exchange Commission and is not available for investment. Nothing on this site is an offer to sell, or a solicitation of an offer to buy, any security; any such offer will be made only by prospectus. Investing in private companies involves risk, including loss of principal. Private-company shares are illiquid and their valuations are uncertain. An interval fund offers to repurchase a limited portion of its shares periodically, and investors may not be able to sell all the shares they wish to sell.</p>
-<p class="legal">Morningstar® and PitchBook® are registered trademarks of their respective owners. The Morningstar PitchBook Global Unicorn Index is a product of Morningstar, Inc. Use of the index and its name by the fund is subject to licence. The fund is not sponsored, endorsed, sold or promoted by Morningstar or PitchBook. Market figures are from the third-party sources noted and have not been independently verified.</p>
+<p class="legal">Morningstar® and PitchBook® are registered trademarks of their respective owners. The Morningstar PitchBook Unicorn 20 Index (Morningstar ID F00001SCV3) is a product of Morningstar, Inc. Use of the index and its name by the fund is subject to licence. The fund is not sponsored, endorsed, sold or promoted by Morningstar or PitchBook. Market figures are from the third-party sources noted and have not been independently verified.</p>
+<p class="legal">Index performance shown is for the index, not the fund. The index launched on 25 September 2025. Returns before that date are back-tested. Back-tested returns are hypothetical and are calculated by applying the index rules to past data. Past performance, actual or back-tested, is not a reliable indicator of future results. Index returns do not reflect fund fees or expenses. The fund has not launched. The factsheet on this site is a draft.</p>
 <p class="legal">© 2026 OpenSeries Capital</p>
 </div>
 </footer>
