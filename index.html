@@ -145,10 +145,20 @@ p{margin:0}
 .idtag{font-size:13px;color:var(--muted)}
 .idtag b{font-family:var(--mono);font-weight:500;color:var(--ink)}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.co{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:104px;padding:14px;border:1px solid var(--line);background:var(--surface-2);min-width:0}
-.co::before{content:"";width:10px;height:10px;background:var(--accent-mid)}
+.co{--lift:0;position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:112px;padding:14px;border:1px solid var(--line);background:var(--surface-2);min-width:0;transform:translateY(calc(var(--lift) * -8px));box-shadow:0 calc(var(--lift) * 12px) calc(var(--lift) * 28px) -8px rgba(15,23,42,calc(var(--lift) * .22));transition:transform .55s cubic-bezier(.2,.75,.25,1) var(--dl,0ms),box-shadow .55s cubic-bezier(.2,.75,.25,1) var(--dl,0ms),border-color .25s}
+.co::before{content:"";position:absolute;top:14px;right:14px;width:8px;height:8px;background:var(--accent-mid)}
 .co.top{background:var(--surface)}
 .co.top::before{background:var(--accent)}
+.co.on{border-color:var(--accent)}
+.mk{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);background:var(--surface);color:color-mix(in srgb,var(--accent) calc(var(--lift) * 100%),var(--ink));transition:color .4s var(--dl,0ms),background .25s,border-color .25s}
+.mk svg{width:18px;height:18px;fill:currentColor}
+.mk.wide svg{width:26px;height:26px}
+.mk.mono{font-weight:700;font-size:13px;letter-spacing:-0.02em}
+.co.on .mk{background:var(--accent);border-color:var(--accent);color:#fff}
+.tiles.wave .co{animation:tilewave 1s cubic-bezier(.3,.7,.3,1) calc(var(--k) * 55ms) both}
+@keyframes tilewave{0%{--lift:0}35%{--lift:1}100%{--lift:0}}
+@property --lift{syntax:"<number>";inherits:true;initial-value:0}
+@media (prefers-reduced-motion: reduce){.co{transform:none;transition:border-color .25s}.tiles.wave .co{animation:none}}
 .co b{display:block;margin-top:14px;font-weight:600;font-size:15px;line-height:1.2;letter-spacing:-0.01em}
 .co small{display:flex;justify-content:space-between;gap:8px;margin-top:4px;font-size:12px;color:var(--muted)}
 .co small .num{color:var(--ink);font-size:13px}
@@ -244,9 +254,12 @@ p{margin:0}
   .fee{grid-template-columns:minmax(0,1fr) 56px;gap:6px 12px}
   .fee .bar{grid-column:1 / -1;grid-row:2}
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .co{min-height:0;padding:10px 12px;border-left:3px solid var(--accent-mid)}
+  .co{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:10px;align-items:center;min-height:0;padding:10px 12px;border-left:3px solid var(--accent-mid)}
   .co.top{border-left-color:var(--accent)}
   .co::before{display:none}
+  .mk{grid-row:1 / span 2;width:28px;height:28px}
+  .mk svg{width:15px;height:15px}
+  .mk.mono{font-size:11px}
   .co b{margin-top:0;font-size:14px}
   .trail{grid-template-columns:repeat(2,minmax(0,1fr))}
   .trail > div{padding-bottom:18px}
@@ -393,26 +406,26 @@ p{margin:0}
 </div>
 <div id="holdings">
 <div class="tiles" role="list" aria-label="The 20 index companies">
-<div class="co top"><b>Revolut</b><small><span>Fintech</span><span class="num">7.48%</span></small></div>
-<div class="co top"><b>SpaceX</b><small><span>Space</span><span class="num">6.52%</span></small></div>
-<div class="co top"><b>Cognition</b><small><span>AI</span><span class="num">6.41%</span></small></div>
-<div class="co top"><b>Neuralink</b><small><span>Health tech</span><span class="num">6.40%</span></small></div>
-<div class="co top"><b>Stripe</b><small><span>Fintech</span><span class="num">6.20%</span></small></div>
-<div class="co top"><b>Ramp</b><small><span>Fintech</span><span class="num">6.11%</span></small></div>
-<div class="co top"><b>Anduril</b><small><span>Defense</span><span class="num">6.03%</span></small></div>
-<div class="co top"><b>Applied Intuition</b><small><span>Mobility</span><span class="num">5.56%</span></small></div>
-<div class="co top"><b>Kraken</b><small><span>Fintech</span><span class="num">5.54%</span></small></div>
-<div class="co top"><b>Anthropic</b><small><span>AI</span><span class="num">5.24%</span></small></div>
-<div class="co"><b>Canva</b><small><span>Software</span></small></div>
-<div class="co"><b>Cerebras</b><small><span>AI chips</span></small></div>
-<div class="co"><b>Databricks</b><small><span>Data</span></small></div>
-<div class="co"><b>Deel</b><small><span>Fintech</span></small></div>
-<div class="co"><b>Epic Games</b><small><span>Gaming</span></small></div>
-<div class="co"><b>Figure</b><small><span>AI</span></small></div>
-<div class="co"><b>OpenAI</b><small><span>AI</span></small></div>
-<div class="co"><b>Perplexity</b><small><span>AI</span></small></div>
-<div class="co"><b>Ripple</b><small><span>Fintech</span></small></div>
-<div class="co"><b>Rippling</b><small><span>Software</span></small></div>
+<div class="co top" role="listitem"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.9133 6.9566C20.9133 3.1208 17.7898 0 13.9503 0H2.424v3.8605h10.9782c1.7376 0 3.177 1.3651 3.2087 3.043.016.84-.2994 1.633-.8878 2.2324-.5886.5998-1.375.9303-2.2144.9303H9.2322a.2756.2756 0 0 0-.2755.2752v3.431c0 .0585.018.1142.052.1612L16.2646 24h5.3114l-7.2727-10.094c3.6625-.1838 6.61-3.2612 6.61-6.9494zM6.8943 5.9229H2.424V24h4.4704z"/></svg></span><b>Revolut</b><small><span>Fintech</span><span class="num">7.48%</span></small></div>
+<div class="co top" role="listitem"><span class="mk wide"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 7.417C8.882 8.287 1.89 14.75.321 16.28L0 16.583h2.797C10.356 9.005 21.222 7.663 24 7.417zm-17.046 6.35c-.472.321-.945.68-1.398 1.02l2.457 1.796h2.778zM2.948 10.8H.189l3.25 2.381c.473-.321 1.02-.661 1.512-.945Z"/></svg></span><b>SpaceX</b><small><span>Space</span><span class="num">6.52%</span></small></div>
+<div class="co top" role="listitem"><span class="mk mono" aria-hidden="true">C</span><b>Cognition</b><small><span>AI</span><span class="num">6.41%</span></small></div>
+<div class="co top" role="listitem"><span class="mk mono" aria-hidden="true">N</span><b>Neuralink</b><small><span>Health tech</span><span class="num">6.40%</span></small></div>
+<div class="co top" role="listitem"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-6.99-2.109l-.9 5.555C5.175 22.99 8.385 24 11.714 24c2.641 0 4.843-.624 6.328-1.813 1.664-1.305 2.525-3.236 2.525-5.732 0-4.128-2.524-5.851-6.594-7.305h.003z"/></svg></span><b>Stripe</b><small><span>Fintech</span><span class="num">6.20%</span></small></div>
+<div class="co top" role="listitem"><span class="mk mono" aria-hidden="true">R</span><b>Ramp</b><small><span>Fintech</span><span class="num">6.11%</span></small></div>
+<div class="co top" role="listitem"><span class="mk mono" aria-hidden="true">A</span><b>Anduril</b><small><span>Defense</span><span class="num">6.03%</span></small></div>
+<div class="co top" role="listitem"><span class="mk mono" aria-hidden="true">AI</span><b>Applied Intuition</b><small><span>Mobility</span><span class="num">5.56%</span></small></div>
+<div class="co top" role="listitem"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11.998 4.5C7.028 4.5 3 8.774 3 14.047v4.09c0 .753.575 1.363 1.285 1.363s1.288-.61 1.288-1.362v-4.091c0-.755.573-1.365 1.285-1.365c.71 0 1.284.61 1.284 1.365v4.09c0 .753.575 1.363 1.285 1.363c.712 0 1.286-.61 1.286-1.362v-4.091c0-.755.575-1.365 1.285-1.365c.712 0 1.289.61 1.289 1.365v4.09c0 .753.574 1.363 1.284 1.363s1.285-.61 1.285-1.362v-4.091c0-.755.574-1.365 1.288-1.365c.71 0 1.285.61 1.285 1.365v4.09c0 .753.575 1.363 1.287 1.363c.71 0 1.284-.61 1.284-1.362v-4.091C21 8.774 16.97 4.5 11.998 4.5"/></svg></span><b>Kraken</b><small><span>Fintech</span><span class="num">5.54%</span></small></div>
+<div class="co top" role="listitem"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></svg></span><b>Anthropic</b><small><span>AI</span><span class="num">5.24%</span></small></div>
+<div class="co" role="listitem"><span class="mk"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 0C7.161 0 0 7.161 0 16s7.161 16 16 16s16-7.161 16-16S24.839 0 16 0M9.281 10.24c1.005 0 1.787.733 1.875 1.599c.095.781-.229 1.464-1.093 1.875c-.459.229-.641.229-.735.093c-.047-.093 0-.181.093-.276c.824-.681.824-1.233.729-2.009c-.047-.505-.411-.824-.776-.824c-1.604 0-3.885 3.563-3.568 6.172c.141 1.005.735 2.193 2.011 2.193c.412 0 .871-.136 1.281-.317c.667-.355 1.068-.625 1.464-1.068c-.099-1.183.937-2.729 2.468-2.729c.688 0 1.235.276 1.281.781c.089.683-.505.776-.687.776s-.505-.047-.505-.229c-.041-.183.411-.093.369-.505c-.047-.276-.323-.364-.593-.364c-.964 0-1.511 1.328-1.375 2.145c.047.369.228.735.599.735c.271 0 .683-.412.817-1.005c.093-.412.459-.688.781-.688c.136 0 .224.047.271.229v.183c-.041.183-.183.735-.135.869c0 .095.047.229.228.229c.12 0 .579-.24 1.037-.615c.151-.787.333-1.729.333-1.807c.047-.323.183-.641.823-.641c.14 0 .229.047.276.229v.183l-.183.823c.595-.776 1.464-1.323 2.011-1.323c.229 0 .412.135.412.364c0 .136 0 .365-.095.595c-.181.5-.411 1.281-.547 1.963c0 .183.047.365.276.365s.912-.271 1.459-1.005l.011-.005c0-.089-.011-.177-.011-.265c0-.552.047-1.005.141-1.328c.093-.365.547-.683.823-.683c.135 0 .276.088.276.224c0 .047 0 .14-.047.183c-.183.599-.324 1.145-.324 1.692c0 .323.048.776.141 1.052c0 .047.041.093.088.093c.095 0 .735-.593 1.188-1.375c-.412-.271-.641-.729-.641-1.276c0-.963.6-1.464 1.147-1.464c.459 0 .823.319.823.959c0 .412-.136.871-.364 1.281h.135c.292.011.579-.109.776-.317a.4.4 0 0 1 .183-.156c.448-.568 1.104-.989 1.88-.989c.64 0 1.229.276 1.276.776c.093.687-.505.823-.688.823c-.181 0-.504-.047-.504-.229s.411-.093.369-.5c-.047-.276-.323-.369-.599-.369c-.912 0-1.505 1.187-1.371 2.151c.047.364.229.776.595.776c.276 0 .687-.412.869-1.005c.088-.364.459-.688.776-.688c.14 0 .229.047.276.229c0 .095 0 .276-.183.871c-.229.411-.229.64-.181.823c.041.364.224.64.411.776a1 1 0 0 1 .089.135c0 .095-.048.188-.183.188c-.047 0-.089 0-.136-.047c-.687-.276-.963-.735-1.052-1.193c-.276.323-.593.505-.963.505c-.595 0-1.183-.547-1.276-1.235a2.1 2.1 0 0 1 .099-.864c-.271.172-.563.271-.833.271h-.224c-.599.869-1.24 1.464-1.693 1.735a1.2 1.2 0 0 1-.505.14c-.088 0-.228-.047-.271-.14c-.129-.203-.208-.521-.26-.885c-.641.697-1.527 1.072-1.937 1.072c-.459 0-.729-.276-.776-.733v-.5c.135-1.005.505-1.604.505-1.787a.105.105 0 0 0-.095-.093c-.317 0-1.369 1.099-1.552 1.833l-.14.593c-.089.411-.5.687-.776.687c-.136 0-.229-.047-.271-.228v-.183l.057-.312c-.579.411-1.157.676-1.433.676c-.411 0-.64-.229-.681-.552c-.276.371-.595.552-1.005.552c-.475 0-.932-.323-1.151-.791c-.329.369-.699.739-1.136 1.02c-.64.412-1.369.729-2.24.729c-.776 0-1.463-.412-1.828-.776c-.552-.505-.869-1.281-.916-2.011c-.271-2.239 1.099-5.12 3.197-6.401c.505-.276 1.011-.457 1.511-.457zm13.026 4.391c-.135 0-.228.229-.228.452c0 .371.181.781.411 1.011a2.3 2.3 0 0 0 .141-.781c0-.452-.183-.681-.324-.681z"/></svg></span><b>Canva</b><small><span>Software</span></small></div>
+<div class="co" role="listitem"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path clip-rule="evenodd" d="M14.121 2.701a9.299 9.299 0 000 18.598V22.7c-5.91 0-10.7-4.791-10.7-10.701S8.21 1.299 14.12 1.299V2.7zm4.752 3.677A7.353 7.353 0 109.42 17.643l-.901 1.074a8.754 8.754 0 01-1.08-12.334 8.755 8.755 0 0112.335-1.08l-.901 1.075zm-2.255.844a5.407 5.407 0 00-5.048 9.563l-.656 1.24a6.81 6.81 0 016.358-12.043l-.654 1.24zM14.12 8.539a3.46 3.46 0 100 6.922v1.402a4.863 4.863 0 010-9.726v1.402z"></path><path d="M15.407 10.836a2.24 2.24 0 00-.51-.409 1.084 1.084 0 00-.544-.152c-.255 0-.483.047-.684.14a1.58 1.58 0 00-.84.912c-.074.203-.11.416-.11.631 0 .218.036.43.11.631a1.594 1.594 0 00.84.913c.2.093.43.14.684.14.216 0 .417-.046.602-.135.188-.09.35-.225.475-.392l.928 1.006c-.14.14-.3.261-.482.363a3.367 3.367 0 01-1.083.38c-.17.026-.317.04-.44.04a3.315 3.315 0 01-1.182-.21 2.825 2.825 0 01-.961-.597 2.816 2.816 0 01-.644-.929 2.987 2.987 0 01-.238-1.21c0-.444.08-.847.238-1.21.15-.35.368-.666.643-.929.278-.261.605-.464.962-.596a3.315 3.315 0 011.182-.21c.355 0 .712.068 1.072.204.361.138.685.36.944.649l-.962.97z"></path></svg></span><b>Cerebras</b><small><span>AI chips</span></small></div>
+<div class="co" role="listitem"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M.95 14.184L12 20.403l9.919-5.55v2.21L12 22.662l-10.484-5.96-.565.308v.77L12 24l11.05-6.218v-4.317l-.515-.309L12 19.118l-9.867-5.653v-2.21L12 16.805l11.05-6.218V6.32l-.515-.308L12 11.974 2.647 6.681 12 1.388l7.76 4.368.668-.411v-.566L12 0 .95 6.27v.72L12 13.207l9.919-5.55v2.26L12 15.52 1.516 9.56l-.565.308Z"/></svg></span><b>Databricks</b><small><span>Data</span></small></div>
+<div class="co" role="listitem"><span class="mk mono" aria-hidden="true">D</span><b>Deel</b><small><span>Fintech</span></small></div>
+<div class="co" role="listitem"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.537 0C2.165 0 1.66.506 1.66 1.879V18.44a4.262 4.262 0 00.02.433c.031.3.037.59.316.92.027.033.311.245.311.245.153.075.258.13.43.2l8.335 3.491c.433.199.614.276.928.27h.002c.314.006.495-.071.928-.27l8.335-3.492c.172-.07.277-.124.43-.2 0 0 .284-.211.311-.243.28-.33.285-.621.316-.92a4.261 4.261 0 00.02-.434V1.879c0-1.373-.506-1.88-1.878-1.88zm13.366 3.11h.68c1.138 0 1.688.553 1.688 1.696v1.88h-1.374v-1.8c0-.369-.17-.54-.523-.54h-.235c-.367 0-.537.17-.537.539v5.81c0 .369.17.54.537.54h.262c.353 0 .523-.171.523-.54V8.619h1.373v2.143c0 1.144-.562 1.71-1.7 1.71h-.694c-1.138 0-1.7-.566-1.7-1.71V4.82c0-1.144.562-1.709 1.7-1.709zm-12.186.08h3.114v1.274H6.117v2.603h1.648v1.275H6.117v2.774h1.74v1.275h-3.14zm3.816 0h2.198c1.138 0 1.7.564 1.7 1.708v2.445c0 1.144-.562 1.71-1.7 1.71h-.799v3.338h-1.4zm4.53 0h1.4v9.201h-1.4zm-3.13 1.235v3.392h.575c.354 0 .523-.171.523-.54V4.965c0-.368-.17-.54-.523-.54zm-3.74 10.147a1.708 1.708 0 01.591.108 1.745 1.745 0 01.49.299l-.452.546a1.247 1.247 0 00-.308-.195.91.91 0 00-.363-.068.658.658 0 00-.28.06.703.703 0 00-.224.163.783.783 0 00-.151.243.799.799 0 00-.056.299v.008a.852.852 0 00.056.31.7.7 0 00.157.245.736.736 0 00.238.16.774.774 0 00.303.058.79.79 0 00.445-.116v-.339h-.548v-.565H7.37v1.255a2.019 2.019 0 01-.524.307 1.789 1.789 0 01-.683.123 1.642 1.642 0 01-.602-.107 1.46 1.46 0 01-.478-.3 1.371 1.371 0 01-.318-.455 1.438 1.438 0 01-.115-.58v-.008a1.426 1.426 0 01.113-.57 1.449 1.449 0 01.312-.46 1.418 1.418 0 01.474-.309 1.58 1.58 0 01.598-.111 1.708 1.708 0 01.045 0zm11.963.008a2.006 2.006 0 01.612.094 1.61 1.61 0 01.507.277l-.386.546a1.562 1.562 0 00-.39-.205 1.178 1.178 0 00-.388-.07.347.347 0 00-.208.052.154.154 0 00-.07.127v.008a.158.158 0 00.022.084.198.198 0 00.076.066.831.831 0 00.147.06c.062.02.14.04.236.061a3.389 3.389 0 01.43.122 1.292 1.292 0 01.328.17.678.678 0 01.207.24.739.739 0 01.071.337v.008a.865.865 0 01-.081.382.82.82 0 01-.229.285 1.032 1.032 0 01-.353.18 1.606 1.606 0 01-.46.061 2.16 2.16 0 01-.71-.116 1.718 1.718 0 01-.593-.346l.43-.514c.277.223.578.335.9.335a.457.457 0 00.236-.05.157.157 0 00.082-.142v-.008a.15.15 0 00-.02-.077.204.204 0 00-.073-.066.753.753 0 00-.143-.062 2.45 2.45 0 00-.233-.062 5.036 5.036 0 01-.413-.113 1.26 1.26 0 01-.331-.16.72.72 0 01-.222-.243.73.73 0 01-.082-.36v-.008a.863.863 0 01.074-.359.794.794 0 01.214-.283 1.007 1.007 0 01.34-.185 1.423 1.423 0 01.448-.066 2.006 2.006 0 01.025 0zm-9.358.025h.742l1.183 2.81h-.825l-.203-.499H8.623l-.198.498h-.81zm2.197.02h.814l.663 1.08.663-1.08h.814v2.79h-.766v-1.602l-.711 1.091h-.016l-.707-1.083v1.593h-.754zm3.469 0h2.235v.658h-1.473v.422h1.334v.61h-1.334v.442h1.493v.658h-2.255zm-5.3.897l-.315.793h.624zm-1.145 5.19h8.014l-4.09 1.348z"/></svg></span><b>Epic Games</b><small><span>Gaming</span></small></div>
+<div class="co" role="listitem"><span class="mk mono" aria-hidden="true">F</span><b>Figure</b><small><span>AI</span></small></div>
+<div class="co" role="listitem"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span><b>OpenAI</b><small><span>AI</span></small></div>
+<div class="co" role="listitem"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z"/></svg></span><b>Perplexity</b><small><span>AI</span></small></div>
+<div class="co" role="listitem"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.55 14.65c-.846-.486-1.805-.632-2.752-.666-.79-.023-1.974-.541-1.974-1.985 0-1.072.868-1.94 1.985-1.985.947-.034 1.906-.18 2.752-.666A5.018 5.018 0 0022.4 2.502 5.04 5.04 0 0015.53.674a4.993 4.993 0 00-2.504 4.343c0 .97.35 1.861.79 2.696.372.699.553 1.996-.71 2.73-.948.54-2.132.202-2.719-.745-.496-.801-1.094-1.545-1.94-2.03C6.045 6.28 2.977 7.104 1.6 9.495A5.018 5.018 0 003.44 16.34a5.025 5.025 0 005.008 0c.846-.485 1.444-1.23 1.94-2.03.406-.654 1.433-1.489 2.718-.744.948.541 1.241 1.737.711 2.73-.44.823-.79 1.725-.79 2.695A5.011 5.011 0 0018.034 24a5.011 5.011 0 005.008-5.008 4.982 4.982 0 00-2.492-4.343z"/></svg></span><b>Ripple</b><small><span>Fintech</span></small></div>
+<div class="co" role="listitem"><span class="mk mono" aria-hidden="true">R</span><b>Rippling</b><small><span>Software</span></small></div>
 </div>
 <p class="tiles-note"><i style="background:var(--accent)"></i>Ten largest, with weight, 31 October 2026 (together 61.5%). <i style="background:var(--accent-mid);margin-left:10px"></i>Other ten, weights not published. Source: Morningstar.</p>
 </div>
@@ -522,6 +535,31 @@ p{margin:0}
 </footer>
 
 <script>
+(function(){
+  var grid=document.querySelector('.tiles'); if(!grid) return;
+  var tiles=[].slice.call(grid.querySelectorAll('.co'));
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)');
+  function cols(){return getComputedStyle(grid).gridTemplateColumns.split(' ').length||4}
+  function place(){var c=cols();tiles.forEach(function(t,i){t.style.setProperty('--k',(i%c)+Math.floor(i/c))})}
+  function wave(from){
+    var c=cols(),r0=Math.floor(from/c),c0=from%c;
+    tiles.forEach(function(t,i){
+      var d=Math.hypot(Math.floor(i/c)-r0,(i%c)-c0);
+      t.style.setProperty('--dl',Math.round(d*60)+'ms');
+      t.style.setProperty('--lift',Math.max(0,1-d/2.6).toFixed(3));
+      t.classList.toggle('on',i===from);
+    });
+  }
+  function settle(){tiles.forEach(function(t){t.style.setProperty('--lift',0);t.classList.remove('on')})}
+  tiles.forEach(function(t,i){t.addEventListener('pointerenter',function(){if(!still.matches){grid.classList.remove('wave');wave(i)}})});
+  grid.addEventListener('pointerleave',settle);
+  place(); window.addEventListener('resize',place);
+  if('IntersectionObserver' in window && !still.matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){grid.classList.add('wave');io.disconnect();setTimeout(function(){grid.classList.remove('wave')},2600)}})},{threshold:.35});
+    io.observe(grid);
+  }
+})();
+
 (function(){
   var ENDPOINT='https://formsubmit.co/ajax/sanjay.arya4466@gmail.com';
   var form=document.getElementById('contact-form');
