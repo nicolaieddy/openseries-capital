@@ -177,6 +177,8 @@ p{margin:0}
 .col .neg i{background:#C9CFD8}
 .col.bt .neg i{background:#DADFE6}
 .col .pos span{margin-bottom:6px}
+.col span small{font-size:inherit}
+.col .yr .a{display:none}
 .col .neg span{margin-top:6px;color:var(--muted)}
 .col .axis{background:var(--ink)}
 .col .yr{margin-top:10px;text-align:center;font-size:12px;color:var(--muted)}
@@ -195,7 +197,7 @@ p{margin:0}
 
 /* Contact */
 .cta{padding-block:0 112px}
-.cta-band{background:var(--accent);color:var(--accent-ink);border-radius:var(--radius-lg);padding:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px;align-items:start;position:relative;overflow:hidden}
+.cta-band{background:var(--accent);color:var(--accent-ink);border-radius:var(--radius-lg);padding:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:48px;align-items:start;position:relative;overflow:hidden}
 .cta-band h2{font-size:clamp(32px,4vw,44px);line-height:1.02;letter-spacing:-0.04em}
 .cta-band .intro{margin-top:14px;color:#E3E8FF;max-width:420px}
 .doors{display:grid;gap:10px;margin-top:28px;max-width:420px}
@@ -207,7 +209,7 @@ p{margin:0}
 .field input,.field select,.field textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid transparent;font:inherit;background:var(--surface);color:var(--ink)}
 .field input,.field select{height:48px;padding-block:0}
 .field textarea{min-height:96px;resize:vertical}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px}
 .form .btn{justify-self:start;min-width:160px}
 .note{font-size:14px;min-height:1.5em}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -236,7 +238,8 @@ p{margin:0}
   .section{padding-block:72px}
   .split,.perf-top{gap:36px}
   .figures{grid-template-columns:1fr}
-  .figures > div,.figures > div:nth-child(odd),.figures > div:nth-child(even){padding:24px 0;border-right:0}
+  .figures > div:nth-child(odd){padding:22px 14px 22px 0}
+  .figures > div:nth-child(even){padding:22px 0 22px 14px}
   .fees{padding:22px 18px}
   .fee{grid-template-columns:minmax(0,1fr) 56px;gap:6px 12px}
   .fee .bar{grid-column:1 / -1;grid-row:2}
@@ -249,11 +252,30 @@ p{margin:0}
   .trail > div{padding-bottom:18px}
   .chart{padding:20px 14px 16px;margin-top:40px}
   .col .pos,.col .neg{padding-inline:2px}
-  .col .pos,.col .neg{font-size:9.5px}
-  .col .yr{font-size:10px}
+  .col .pos,.col .neg{font-size:11px}
+  .col span small{display:none}
+  .col .yr .c{display:none}
+  .col .yr .a{display:inline}
+  .col .yr{font-size:11px;letter-spacing:-0.02em}
+  .figures{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .figures .big{font-size:30px;letter-spacing:-0.04em}
+  .figures p{font-size:13px;margin-top:10px}
+  .assure,.card-doc{display:none}
+  .features li{grid-template-columns:40px minmax(0,1fr);padding:18px 0}
+  .features h3{font-size:18px}
+  .features p{font-size:15px}
+  .docs a{padding:8px 0}
+  .card-head small .link{display:inline-block;padding:4px 0}
   .cta{padding-block:0 72px}
   .cta-band{padding:32px 22px}
   .rules > div{grid-template-columns:1fr;gap:4px}
+}
+@media (max-width:380px){
+  .brand{font-size:15px;gap:8px}
+  .nav-cta.btn{padding:0 12px;font-size:13px}
+  .nav-links{gap:16px;font-size:14px}
+  .hero h1{font-size:40px}
+  .cta-band{padding:28px 18px}
 }
 @media (max-width:480px){
   .stats{grid-template-columns:1fr}
@@ -413,17 +435,17 @@ p{margin:0}
 <div class="chart">
 <div class="chart-head"><b>Calendar-year returns, %</b><div class="legend"><span>Live</span><span class="bt">Back-tested</span></div></div>
 <div class="bars" role="list" style="--up:170px;--down:80px">
-<div class="col bt" role="listitem" aria-label="2016: 2.4%"><div class="pos"><span>2.4</span><i style="height:3px"></i></div><div class="axis"></div><div class="neg"></div><div class="yr">2016</div></div>
-<div class="col bt" role="listitem" aria-label="2017: 8.5%"><div class="pos"><span>8.5</span><i style="height:12px"></i></div><div class="axis"></div><div class="neg"></div><div class="yr">2017</div></div>
-<div class="col bt" role="listitem" aria-label="2018: 23.5%"><div class="pos"><span>23.5</span><i style="height:32px"></i></div><div class="axis"></div><div class="neg"></div><div class="yr">2018</div></div>
-<div class="col bt" role="listitem" aria-label="2019: 15.9%"><div class="pos"><span>15.9</span><i style="height:22px"></i></div><div class="axis"></div><div class="neg"></div><div class="yr">2019</div></div>
-<div class="col bt" role="listitem" aria-label="2020: 32.2%"><div class="pos"><span>32.2</span><i style="height:44px"></i></div><div class="axis"></div><div class="neg"></div><div class="yr">2020</div></div>
-<div class="col bt" role="listitem" aria-label="2021: 94.1%"><div class="pos"><span>94.1</span><i style="height:130px"></i></div><div class="axis"></div><div class="neg"></div><div class="yr">2021</div></div>
-<div class="col bt" role="listitem" aria-label="2022: −49.0%"><div class="pos"></div><div class="axis"></div><div class="neg"><i style="height:68px"></i><span>−49.0</span></div><div class="yr">2022</div></div>
-<div class="col bt" role="listitem" aria-label="2023: −13.5%"><div class="pos"></div><div class="axis"></div><div class="neg"><i style="height:19px"></i><span>−13.5</span></div><div class="yr">2023</div></div>
-<div class="col bt" role="listitem" aria-label="2024: 59.7%"><div class="pos"><span>59.7</span><i style="height:82px"></i></div><div class="axis"></div><div class="neg"></div><div class="yr">2024</div></div>
-<div class="col" role="listitem" aria-label="2025: 107.2%"><div class="pos"><span>107.2</span><i style="height:148px"></i></div><div class="axis"></div><div class="neg"></div><div class="yr">2025</div></div>
-<div class="col" role="listitem" aria-label="2026 YTD: 45.7%"><div class="pos"><span>45.7</span><i style="height:63px"></i></div><div class="axis"></div><div class="neg"></div><div class="yr">2026*</div></div>
+<div class="col bt" role="listitem" aria-label="2016: 2.4%"><div class="pos"><span>2<small>.4</small></span><i style="height:3px"></i></div><div class="axis"></div><div class="neg"></div><div class="yr"><span class="c">20</span><span class="a">’</span>16</div></div>
+<div class="col bt" role="listitem" aria-label="2017: 8.5%"><div class="pos"><span>8<small>.5</small></span><i style="height:12px"></i></div><div class="axis"></div><div class="neg"></div><div class="yr"><span class="c">20</span><span class="a">’</span>17</div></div>
+<div class="col bt" role="listitem" aria-label="2018: 23.5%"><div class="pos"><span>23<small>.5</small></span><i style="height:32px"></i></div><div class="axis"></div><div class="neg"></div><div class="yr"><span class="c">20</span><span class="a">’</span>18</div></div>
+<div class="col bt" role="listitem" aria-label="2019: 15.9%"><div class="pos"><span>15<small>.9</small></span><i style="height:22px"></i></div><div class="axis"></div><div class="neg"></div><div class="yr"><span class="c">20</span><span class="a">’</span>19</div></div>
+<div class="col bt" role="listitem" aria-label="2020: 32.2%"><div class="pos"><span>32<small>.2</small></span><i style="height:44px"></i></div><div class="axis"></div><div class="neg"></div><div class="yr"><span class="c">20</span><span class="a">’</span>20</div></div>
+<div class="col bt" role="listitem" aria-label="2021: 94.1%"><div class="pos"><span>94<small>.1</small></span><i style="height:130px"></i></div><div class="axis"></div><div class="neg"></div><div class="yr"><span class="c">20</span><span class="a">’</span>21</div></div>
+<div class="col bt" role="listitem" aria-label="2022: −49.0%"><div class="pos"></div><div class="axis"></div><div class="neg"><i style="height:68px"></i><span>−49<small>.0</small></span></div><div class="yr"><span class="c">20</span><span class="a">’</span>22</div></div>
+<div class="col bt" role="listitem" aria-label="2023: −13.5%"><div class="pos"></div><div class="axis"></div><div class="neg"><i style="height:19px"></i><span>−13<small>.5</small></span></div><div class="yr"><span class="c">20</span><span class="a">’</span>23</div></div>
+<div class="col bt" role="listitem" aria-label="2024: 59.7%"><div class="pos"><span>59<small>.7</small></span><i style="height:82px"></i></div><div class="axis"></div><div class="neg"></div><div class="yr"><span class="c">20</span><span class="a">’</span>24</div></div>
+<div class="col" role="listitem" aria-label="2025: 107.2%"><div class="pos"><span>107<small>.2</small></span><i style="height:148px"></i></div><div class="axis"></div><div class="neg"></div><div class="yr"><span class="c">20</span><span class="a">’</span>25</div></div>
+<div class="col" role="listitem" aria-label="2026 YTD: 45.7%"><div class="pos"><span>45<small>.7</small></span><i style="height:63px"></i></div><div class="axis"></div><div class="neg"></div><div class="yr"><span class="c">20</span><span class="a">’</span>26*</div></div>
 </div>
 </div>
 <p class="src">Index returns, total return in US dollars, to 31 October 2026 (*2026 is year to date). These are index returns, not fund returns, and do not reflect fund fees or expenses. The index launched on 25 September 2025; returns before that date are back-tested. Past performance, actual or back-tested, is not a reliable indicator of future results. The fund has not launched. Source: Morningstar.</p>
