@@ -1,8 +1,10 @@
 # OpenSeries Capital
 
-Landing page for OpenSeries Capital (openseries.capital): the index fund for the private market, a US interval fund in development, designed to track the Morningstar PitchBook Global Unicorn Index.
+Landing page for OpenSeries Capital (openseries.capital): the index fund for the private market, a US interval fund in development, designed to track the Morningstar PitchBook Unicorn 20 Index (Morningstar ID F00001SCV3).
 
-One static page, no build step and no dependencies: `index.html`, `favicon.svg`, `apple-touch-icon.png`, `vercel.json`.
+One static page, no build step and no dependencies: `index.html`, `favicon.svg`, `apple-touch-icon.png`, `vercel.json`, plus `downloads/` for the draft fund factsheet (PDF).
+
+Index constituents and index performance on the page are as at 31 October 2026 (source: Morningstar). Refresh them after each quarterly reconstitution.
 
 ## Deploy
 
