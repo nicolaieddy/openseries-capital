@@ -561,7 +561,8 @@ p{margin:0}
 })();
 
 (function(){
-  var ENDPOINT='https://formsubmit.co/ajax/sanjay.arya4466@gmail.com';
+  var TO='sanjay.arya4466@gmail.com';
+  var ENDPOINT='https://formsubmit.co/ajax/'+TO;
   var form=document.getElementById('contact-form');
   var note=document.getElementById('form-note');
   var btn=document.getElementById('submit');
@@ -586,7 +587,14 @@ p{margin:0}
         if(res.ok && String(res.j.success)==='true'){ note.textContent='Thank you. We will be in touch shortly.'; form.reset(); }
         else { throw new Error('send failed'); }
       })
-      .catch(function(){ note.textContent='Sorry, that did not go through. Please try again in a moment.'; })
+      .catch(function(){
+        var body='Name: '+data.name+'\nEmail: '+data.email+'\nFirm: '+data.firm+'\nI am: '+data.role+'\n\n'+data.message;
+        var href='mailto:'+TO+'?subject='+encodeURIComponent(data._subject)+'&body='+encodeURIComponent(body);
+        note.textContent='';
+        note.append('That did not go through. ');
+        var a=document.createElement('a'); a.href=href; a.textContent='Send it by email instead'; a.style.color='inherit'; a.style.textDecoration='underline';
+        note.append(a); note.append('.');
+      })
       .then(function(){ btn.disabled=false; });
   });
 })();
